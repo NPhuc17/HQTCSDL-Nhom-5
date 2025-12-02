@@ -1,0 +1,49 @@
+﻿@using WebApplication1.Models
+@model ProductListViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.PageTitle;
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/giaodien.css")" />
+}
+
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">@Html.ActionLink("Trang chủ", "Index", "Home", null, new { @class = "text-decoration-none" })</li>
+            <li class="breadcrumb-item active">@Model.PageTitle</li>
+        </ol>
+    </nav>
+
+    <h2 class="mb-4 text-center">@Model.PageTitle</h2>
+
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="card p-3 shadow-sm mb-4">
+                <h5 class="card-title mb-3">Lọc sản phẩm</h5>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="row row-cols-md-3 row-cols-lg-4 g-4">
+                @foreach (var product in Model.Products)
+                {
+                    <div class="col">
+                        <div class="card product-card h-100 shadow-sm">
+                            <img src="@Url.Content(product.ImageUrl)" class="card-img-top p-2" alt="@product.Name">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title">@product.Name</h5>
+                                <div class="price fw-bold text-danger mt-auto mb-2">
+                                  
+                                    @product.BasePrice.ToString("N0") VNĐ
+                                </div>
+                           
+                                @Html.ActionLink("Xem chi tiết", "Details", "Product", new { id = product.ProductID }, new { @class = "btn btn-outline-primary btn-sm" })
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

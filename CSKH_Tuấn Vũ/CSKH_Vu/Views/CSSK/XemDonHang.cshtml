@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Đơn hàng của khách";
+}
+@model IEnumerable<CSKH_Vu.Models.DonHang>
+@ViewBag.KhachHang as CSKH_Vu.Models.KhachHang
+
+<h2>Đơn hàng của khách: <strong>@ViewBag.KhachHang.HoTen</strong> (@ViewBag.KhachHang.Email)</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Khách hàng chưa có đơn hàng nào.</div>
+    <a asp-action="DanhSachKhachHang" class="btn btn-secondary">Quay lại</a>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-success">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Tình trạng đơn</th>
+                <th>Thanh toán</th>
+                <th>Địa chỉ giao</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td>@dh.MaDonHang</td>
+                    <td>@dh.NgayDatHang?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@dh.TongTien ?.ToString("#,##0") đ</td>
+                    <td><span class="badge bg-primary">@dh.TinhTrangDonHang</span></td>
+                    <td><span class="badge @(dh.TinhTrangThanhToan == "Đã thanh toán" ? "bg-success" : "bg-danger")">@dh.TinhTrangThanhToan</span></td>
+                    <td>@dh.DiaChiGiaoHang</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="DanhSachKhachHang" class="btn btn-secondary">Quay lại danh sách</a>
+}

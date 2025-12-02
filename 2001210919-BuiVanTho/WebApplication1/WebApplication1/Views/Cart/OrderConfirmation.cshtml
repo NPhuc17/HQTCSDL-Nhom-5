@@ -1,0 +1,22 @@
+﻿@using System.Web.Mvc.Html
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container mt-5 text-center p-5 bg-white rounded shadow">
+    <h1>🎉 Đặt hàng thành công!</h1>
+    <p class="lead">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            @TempData["SuccessMessage"]
+        }
+        else
+        {
+            @:Cảm ơn bạn. Đơn hàng của bạn đã được tiếp nhận và đang được xử lý.
+        }
+    </p>
+    <div class="mt-4">
+        @Html.ActionLink("Quay lại Trang chủ", "Index", "Home", null, new { @class = "btn btn-primary btn-lg" })
+    </div>
+</div>

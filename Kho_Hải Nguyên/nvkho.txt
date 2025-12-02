@@ -1,0 +1,132 @@
+USE CuaHangDienThoai
+GO
+--PROCEDURE--
+CREATE PROCEDURE sp_UpdateSanPham
+    @MaSanPham INT,
+    @TenSanPham NVARCHAR(255),
+    @GiaTien DECIMAL(18, 2),
+    @MaDanhMuc INT,
+    @MaThuongHieu INT,
+    @SoLuongTon INT 
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        UPDATE SanPham
+        SET 
+            TenSanPham = @TenSanPham,
+            GiaTien = @GiaTien,
+            MaDanhMuc = @MaDanhMuc,
+            MaThuongHieu = @MaThuongHieu,
+            SoLuongTon = @SoLuongTon 
+        WHERE MaSanPham = @MaSanPham;
+    END TRY
+    BEGIN CATCH
+        THROW; 
+    END CATCH
+END
+
+GO
+CREATE PROCEDURE sp_DeleteSanPham
+    @MaSanPham INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        -- 1. Kiểm tra ràng buộc (Ngăn không cho xóa nếu sản phẩm đã có trong giao dịch)
+        IF EXISTS (SELECT 1 FROM ChiTietDonHang WHERE MaSanPham = @MaSanPham) OR 
+           EXISTS (SELECT 1 FROM ChiTietDonDatHang WHERE MaSanPham = @MaSanPham)
+        BEGIN
+            RAISERROR(N'❌ Không thể xóa sản phẩm này vì nó đã có trong đơn hàng hoặc đơn đặt hàng.', 16, 1);
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END
+
+        -- 2. Xóa các đánh giá liên quan
+        DELETE FROM DanhGiaSanPham WHERE MaSanPham = @MaSanPham; 
+
+        -- 3. Xóa Sản Phẩm
+        DELETE FROM SanPham WHERE MaSanPham = @MaSanPham;
+
+        -- 4. Ghi log hành động
+        INSERT INTO LichSuHoatDong (TenDangNhap, VaiTro, HanhDong, NoiDung)
+        VALUES (SYSTEM_USER, N'NhanVienKho', N'Xóa Sản Phẩm', CONCAT(N'Đã xóa Sản phẩm ID: ', @MaSanPham));
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        -- Ném lỗi ra ứng dụng
+        DECLARE @ErrorMessage NVARCHAR(4000) = ERROR_MESSAGE();
+        RAISERROR(@ErrorMessage, 16, 1);
+    END CATCH
+END
+GO
+
+-- Cấp quyền thực thi cho role_NVKho
+GRANT EXECUTE ON sp_DeleteSanPham TO role_NVKho
+GO
+
+--TRIGGER--
+CREATE TRIGGER trg_CapNhatTonKhoKhiNhap
+ON DonDatHang
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 
+               FROM inserted i
+               INNER JOIN deleted d ON i.MaDonDatHang = d.MaDonDatHang
+               WHERE i.TinhTrang = N'Đã nhận' 
+                 AND d.TinhTrang <> N'Đã nhận') 
+    BEGIN
+        -- Cập nhật tồn kho cho tất cả sản phẩm trong các đơn đặt hàng vừa được xác nhận 'Đã nhận'
+        UPDATE sp
+        SET SoLuongTon = sp.SoLuongTon + ctdh.SoLuong
+        FROM SanPham sp
+        INNER JOIN ChiTietDonDatHang ctdh ON sp.MaSanPham = ctdh.MaSanPham
+        INNER JOIN inserted i ON ctdh.MaDonDatHang = i.MaDonDatHang;
+
+        -- Ghi lại hoạt động nhập kho vào LichSuHoatDong
+        INSERT INTO LichSuHoatDong (TenDangNhap, VaiTro, HanhDong, NoiDung)
+        SELECT 
+            SYSTEM_USER, 
+            N'NhanVienKho', 
+            N'Nhập kho tự động', 
+            CONCAT(N'Đã tăng tồn kho cho Đơn đặt hàng ID: ', i.MaDonDatHang)
+        FROM inserted i;
+
+    END
+END
+GO
+
+
+--FUNCTION-- 
+CREATE FUNCTION fn_TinhTongTienDonHang (@MaDonHang INT)
+RETURNS DECIMAL(18, 2)
+AS
+BEGIN
+    DECLARE @TongTien DECIMAL(18, 2);
+
+    -- Tính tổng tiền của đơn hàng, dùng ISNULL để đảm bảo trả về 0 nếu không tìm thấy chi tiết đơn hàng nào
+    SELECT @TongTien = ISNULL(SUM(DonGia * SoLuong), 0)
+    FROM ChiTietDonHang
+    WHERE MaDonHang = @MaDonHang;
+
+    RETURN @TongTien;
+END
+GO
+
+--Cấp quyền--
+-- Cấp quyền EXECUTE cho stored procedure sp_UpdateSanPham cho role_NVKho
+GRANT EXECUTE ON sp_UpdateSanPham TO role_NVKho;
+
+-- Cấp quyền INSERT, UPDATE, DELETE trên bảng ChiTietDonHang cho role_NVKho
+GRANT INSERT, UPDATE, DELETE ON ChiTietDonHang TO role_NVKho;
+
+-- Cấp quyền EXECUTE cho function fn_TinhTongTienDonHang cho role_NVKho
+GRANT EXECUTE ON fn_TinhTongTienDonHang TO role_NVKho;
+GO

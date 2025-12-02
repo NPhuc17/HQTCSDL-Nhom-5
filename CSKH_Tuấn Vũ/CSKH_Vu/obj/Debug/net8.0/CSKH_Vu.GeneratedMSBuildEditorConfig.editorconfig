@@ -1,0 +1,63 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = CSKH_Vu
+build_property.RootNamespace = CSKH_Vu
+build_property.ProjectDir = E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - HQTCSDL - ChiềuT2\CSKH_Vu\CSKH_Vu\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - HQTCSDL - ChiềuT2\CSKH_Vu\CSKH_Vu
+build_property._RazorSourceGeneratorDebug = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/CapNhatKhachHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xDYXBOaGF0S2hhY2hIYW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/DanhSachKhachHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xEYW5oU2FjaEtoYWNoSGFuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/QuanLyDanhGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xRdWFuTHlEYW5oR2lhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/XemDanhGia.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xYZW1EYW5oR2lhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/XemDonHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xYZW1Eb25IYW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/CSSK/XemLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1NTS1xYZW1Mb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/LuuDuLieuSinhVien/NguyenBaoHan/Nhóm 5 - HQTCSDL - ChiềuT2/CSKH_Vu/CSKH_Vu/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 9.875" name="TechMobileDataContext">
+  <DataContextMoniker Name="/TechMobileDataContextDataContext" />
+  <nestedChildShapes>
+    <classShape Id="439a84c2-19aa-4d24-9af1-080137874983" absoluteBounds="3.5, 2.375, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/TechMobileDataContextDataContext/OrderDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="31797c5a-cc67-429b-9f3e-7ef0f1359143" absoluteBounds="3.515, 2.835, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f08bed3f-b405-4c9f-9d4c-9bbcf4e899f1" absoluteBounds="3.5, 5.125, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/TechMobileDataContextDataContext/ProductVariant" />
+      <nestedChildShapes>
+        <elementListCompartment Id="68b9a8bd-41b9-4e86-86f9-16b760c73d39" absoluteBounds="3.515, 5.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1459353e-c437-4a50-9786-83b4f5d5776a" absoluteBounds="0.75, 7.125, 2, 2.5401025390624996">
+      <DataClassMoniker Name="/TechMobileDataContextDataContext/Order" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9c0cbe94-989e-4a3a-acc0-f3dbb11657dc" absoluteBounds="0.765, 7.585, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f49e137d-f397-4863-8078-471871ae72cc" absoluteBounds="0.75, 2.375, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/TechMobileDataContextDataContext/Product" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c58b5b0-1958-469f-946d-7210625b4f97" absoluteBounds="0.765, 2.835, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 7.12653746153846); (3.125 : 6.75153746153846); (3.125 : 3.35659912109375); (3.5 : 3.35659912109375)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TechMobileDataContextDataContext/Order/Order_OrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="1459353e-c437-4a50-9786-83b4f5d5776a" />
+        <classShapeMoniker Id="439a84c2-19aa-4d24-9af1-080137874983" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 2.80329956054688); (3.5 : 2.80329956054688)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TechMobileDataContextDataContext/Product/Product_OrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="f49e137d-f397-4863-8078-471871ae72cc" />
+        <classShapeMoniker Id="439a84c2-19aa-4d24-9af1-080137874983" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 4.53049967447917); (1.75 : 6.10659912109375); (3.04166666666667 : 6.10659912109375 : JumpStart); (3.20833333333333 : 6.10659912109375 : JumpEnd); (3.5 : 6.10659912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TechMobileDataContextDataContext/Product/Product_ProductVariant" />
+      <nodes>
+        <classShapeMoniker Id="f49e137d-f397-4863-8078-471871ae72cc" />
+        <classShapeMoniker Id="f08bed3f-b405-4c9f-9d4c-9bbcf4e899f1" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

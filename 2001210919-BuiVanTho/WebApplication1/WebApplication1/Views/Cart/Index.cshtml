@@ -1,0 +1,118 @@
+﻿@using System.Web.Mvc.Html
+@using WebApplication1.Models
+@model CartViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Giỏ Hàng";
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/giohang.css")" />
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4" style="color: #2E9CCA;">🛒 TechMobile</h1>
+
+    @using (Html.BeginForm("Checkout", "Cart", FormMethod.Post))
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>📝 Thông Tin Liên Hệ</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+
+             
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.CustomerInfo.FullName, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.CustomerInfo.FullName, new { @class = "form-control", required = "required" })
+                    </div>
+
+                
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.CustomerInfo.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.CustomerInfo.Email, new { @class = "form-control", type = "email", required = "required" })
+                    </div>
+
+                 
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.CustomerInfo.Phone, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.CustomerInfo.Phone, new { @class = "form-control", type = "tel", required = "required" })
+                    </div>
+
+                  
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.CustomerInfo.State, new { @class = "form-label" })
+                        @Html.DropDownListFor(m => m.CustomerInfo.State, new List<SelectListItem>
+                        {
+                            new SelectListItem { Text = "Chọn tỉnh/thành", Value = "" },
+                            new SelectListItem { Text = "Hà Nội", Value = "HN" },
+                            new SelectListItem { Text = "TP. Hồ Chí Minh", Value = "HCM" },
+                            new SelectListItem { Text = "Đà Nẵng", Value = "DN" },
+                            new SelectListItem { Text = "Hải Phòng", Value = "HP" },
+                            new SelectListItem { Text = "Cần Thơ", Value = "CT" }
+                        }, new { @class = "form-select", required = "required" })
+                    </div>
+
+     
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.CustomerInfo.Address, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.CustomerInfo.Address, new { @class = "form-control", required = "required" })
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <h5 class="card-header">🛍️ Sản Phẩm Của Bạn</h5>
+            <div class="card-body">
+
+                <table class="table">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.Price.ToString("N0") VND</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Subtotal.ToString("N0") VND</td>
+                                <td>
+                                    @Html.ActionLink("Xóa", "RemoveItem", "Cart", new { id = item.ProductId }, new { @class = "btn btn-sm btn-danger" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>Tổng cộng:</h5>
+                    <h5 class="text-primary" id="total">@Model.TotalAmount.ToString("N0") VND</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            @Html.ActionLink("🛍️ Tiếp tục mua sắm", "Index", "Home", null, new { @class = "btn btn-outline-primary" })
+            <button type="submit" class="btn btn-success">
+                ✅ Xác nhận đặt hàng
+            </button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Content/js/giohang.js")"></script>
+}

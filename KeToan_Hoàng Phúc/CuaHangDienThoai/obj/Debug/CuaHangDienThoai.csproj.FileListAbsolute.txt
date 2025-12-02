@@ -1,0 +1,10 @@
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\bin\Debug\CuaHangDienThoai.exe.config
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\bin\Debug\CuaHangDienThoai.exe
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\bin\Debug\CuaHangDienThoai.pdb
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.csproj.AssemblyReference.cache
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.Form1.resources
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.Properties.Resources.resources
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.csproj.GenerateResource.cache
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.csproj.CoreCompileInputs.cache
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.exe
+E:\LuuDuLieuSinhVien\New folder\CuaHangDienThoai\CuaHangDienThoai\obj\Debug\CuaHangDienThoai.pdb

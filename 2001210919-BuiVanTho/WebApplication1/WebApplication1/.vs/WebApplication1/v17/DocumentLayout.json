@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|e:\\n\u0103m 3\\h\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0111\u1ED3 \u00E1n\\webapplication1\\webapplication1\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|e:\\n\u0103m 3\\h\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0111\u1ED3 \u00E1n\\webapplication1\\webapplication1\\chitietsanpham.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\chitietsanpham.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|e:\\n\u0103m 3\\h\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0111\u1ED3 \u00E1n\\webapplication1\\webapplication1\\giaodien.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\giaodien.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|e:\\n\u0103m 3\\h\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0111\u1ED3 \u00E1n\\webapplication1\\webapplication1\\giohang.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\giohang.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|e:\\n\u0103m 3\\h\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0111\u1ED3 \u00E1n\\webapplication1\\webapplication1\\gioithieu.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E392BE1-3426-4B7C-A14B-BB57E0D20BD4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\gioithieu.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "gioithieu.html",
+              "DocumentMoniker": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\gioithieu.html",
+              "RelativeDocumentMoniker": "WebApplication1\\gioithieu.html",
+              "ToolTip": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\gioithieu.html",
+              "RelativeToolTip": "WebApplication1\\gioithieu.html",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-30T13:29:37.416Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "homepage.html",
+              "DocumentMoniker": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\homepage.html",
+              "RelativeDocumentMoniker": "WebApplication1\\homepage.html",
+              "ToolTip": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\homepage.html",
+              "RelativeToolTip": "WebApplication1\\homepage.html",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-30T13:28:58.896Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "chitietsanpham.html",
+              "DocumentMoniker": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\chitietsanpham.html",
+              "RelativeDocumentMoniker": "WebApplication1\\chitietsanpham.html",
+              "ToolTip": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\chitietsanpham.html",
+              "RelativeToolTip": "WebApplication1\\chitietsanpham.html",
+              "ViewState": "AgIAAIkBAAAAAAAAAAAAAJ0BAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-30T12:31:50.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "giohang.html",
+              "DocumentMoniker": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\giohang.html",
+              "RelativeDocumentMoniker": "WebApplication1\\giohang.html",
+              "ToolTip": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\giohang.html",
+              "RelativeToolTip": "WebApplication1\\giohang.html",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFAAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-30T13:16:57.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "giaodien.html",
+              "DocumentMoniker": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\giaodien.html",
+              "RelativeDocumentMoniker": "WebApplication1\\giaodien.html",
+              "ToolTip": "E:\\N\u0103m 3\\H\u1EC7 qu\u1EA3n tr\u1ECB c\u01A1 s\u1EDF d\u1EEF li\u1EC7u\\\u0110\u1ED3 \u00E1n\\WebApplication1\\WebApplication1\\giaodien.html",
+              "RelativeToolTip": "WebApplication1\\giaodien.html",
+              "ViewState": "AgIAANYBAAAAAAAAAAAAAPABAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-10-30T13:15:46.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

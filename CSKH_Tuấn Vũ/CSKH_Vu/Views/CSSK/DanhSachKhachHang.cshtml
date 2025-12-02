@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Danh sách khách hàng";
+}
+@model IEnumerable<CSKH_Vu.Models.KhachHang>
+
+<h2 class="mb-4">Danh sách khách hàng</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-hover table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Mã KH</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Địa chỉ</th>
+            <th class="text-center">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kh in Model)
+        {
+            <tr>
+                <td>@kh.MaKhachHang</td>
+                <td><strong>@kh.HoTen</strong></td>
+                <td>@kh.Email</td>
+                <td>@kh.DienThoai</td>
+                <td>@kh.DiaChi</td>
+                <td class="text-center">
+                    <a href="https://localhost:7245/CSSK/XemDonHang/@kh.MaKhachHang"
+                       class="btn btn-sm btn-info">Đơn hàng</a>
+
+                    <a href="https://localhost:7245/CSSK/XemDanhGia/@kh.MaKhachHang"
+                       class="btn btn-sm btn-warning">Đánh giá</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

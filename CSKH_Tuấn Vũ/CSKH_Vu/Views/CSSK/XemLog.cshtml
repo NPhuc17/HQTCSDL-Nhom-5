@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Log hoạt động NVCSSK";
+}
+@model IEnumerable<CSKH_Vu.Models.LichSuHoatDong>
+
+<h2>Log hoạt động của bạn (NVCSSK)</h2>
+
+<table class="table table-sm table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Thời gian</th>
+            <th>Tên đăng nhập</th>
+            <th>Hành động</th>
+            <th>Nội dung</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.NgayThucHien?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                <td>@log.TenDangNhap</td>
+                <td>@log.HanhDong</td>
+                <td>@log.NoiDung</td>
+            </tr>
+        }
+    </tbody>
+</table>

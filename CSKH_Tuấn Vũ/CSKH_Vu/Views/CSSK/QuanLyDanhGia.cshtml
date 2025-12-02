@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Quản lý & Xóa đánh giá";
+    var ds = Model as List<dynamic> ?? new();
+}
+
+<div class="container mt-5 mb-5">
+    <h1 class="text-center text-danger fw-bold mb-4">
+        QUẢN LÝ & XÓA ĐÁNH GIÁ
+        <span class="h4 text-dark">(@ds.Count đánh giá trong hệ thống)</span>
+    </h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show text-center">
+            <strong>@TempData["Success"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show text-center">
+            <strong>@TempData["Error"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!ds.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <p class="mt-3 fs-4 text-muted">Chưa có đánh giá nào.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var d in ds)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow @(d.SoSao >= 3 ? "border-success" : "border-danger") shadow-sm hover-lift">
+                        <!-- Header màu theo sao -->
+                        <div class="card-header text-white text-center fw-bold @(d.SoSao >= 3 ? "bg-success" : "bg-danger")">
+                            @d.SoSao ★ @d.MucDoHaiLong
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body text-center">
+                            <h5 class="text-primary mb-2">
+                                <i class="bi bi-person-fill"></i> @d.HoTen
+                            </h5>
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-envelope"></i> @d.Email
+                            </p>
+                            <hr class="w-50 mx-auto">
+                            <p class="card-text fst-italic text-secondary px-3">
+                                "@d.NoiDungDanhGia"
+                            </p>
+                            <small class="text-muted d-block mt-3">
+                                <i class="bi bi-calendar-check"></i>
+                                @(d.NgayDanhGia?.ToString("dd/MM/yyyy HH:mm") ?? "Không rõ thời gian")
+                            </small>
+                        </div>
+
+                        <!-- Footer: Nút XÓA + ID -->
+                        <div class="card-footer bg-transparent text-center border-0 pt-0">
+                            @using (Html.BeginForm("XoaDanhGia", "CSSK", FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="maDanhGia" value="@d.MaDanhGia" />
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm px-4 fw-bold"
+                                        onclick="return confirm('XÓA VĨNH VIỄN đánh giá ID @d.MaDanhGia này? Không thể khôi phục!')">
+                                    XÓA NGAY
+                                </button>
+                            }
+                            <div class="mt-2">
+                                <span class="badge bg-dark">ID đánh giá: @d.MaDanhGia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Nút quay lại -->
+    <div class="text-center mt-5">
+        <a asp-action="Index" class="btn btn-primary btn-lg px-5">
+            Quay lại trang chủ
+        </a>
+    </div>
+</div>
+
+<!-- Hiệu ứng hover nhẹ cho card -->
+<style>
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+    }
+</style>

@@ -1,0 +1,10 @@
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\bin\Debug\Admin_CuaHangDienThoai.exe.config
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\bin\Debug\Admin_CuaHangDienThoai.exe
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\bin\Debug\Admin_CuaHangDienThoai.pdb
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.csproj.AssemblyReference.cache
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.Form1.resources
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.Properties.Resources.resources
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.csproj.GenerateResource.cache
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.csproj.CoreCompileInputs.cache
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.exe
+E:\LuuDuLieuSinhVien\NguyenBaoHan\Nhóm 5 - Bán Điện Thoại\Admin_CuaHangDienThoai\Admin_CuaHangDienThoai\obj\Debug\Admin_CuaHangDienThoai.pdb

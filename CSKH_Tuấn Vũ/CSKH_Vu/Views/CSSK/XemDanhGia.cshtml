@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Đánh giá của khách hàng";
+    var kh = ViewBag.KhachHang as CSKH_Vu.Models.KhachHang;
+    var ds = ViewBag.TatCaDanhGia as List<dynamic> ?? new();
+}
+
+<div class="container mt-5 mb-5">
+    <!-- Tiêu đề khách hàng -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">
+            <i class="bi bi-person-circle"></i> Đánh giá của khách
+        </h1>
+        <h3 class="text-dark">
+            <strong>@(kh?.HoTen ?? "Khách vãng lai")</strong>
+            <small class="text-muted">(@(kh?.Email ?? "Không có email"))</small>
+        </h3>
+        <hr class="w-50 mx-auto" />
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show text-center">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show text-center">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!ds.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-star display-1 text-muted opacity-50"></i>
+            <p class="mt-4 fs-4 text-muted">Khách hàng này chưa có đánh giá nào.</p>
+        </div>
+    }
+    else
+    {
+        <!-- Thống kê nhanh -->
+        <div class="row mb-4">
+            <div class="col text-center">
+                <span class="badge bg-success fs-5 px-4 py-2">
+                    Tốt: @(ds.Count(x => x.SoSao >= 4)) đánh giá
+                </span>
+                <span class="badge bg-warning text-dark fs-5 px-4 py-2 ms-3">
+                    Trung bình: @(ds.Count(x => x.SoSao == 3)) đánh giá
+                </span>
+                <span class="badge bg-danger fs-5 px-4 py-2 ms-3">
+                    Xấu: @(ds.Count(x => x.SoSao <= 2)) đánh giá
+                </span>
+            </div>
+        </div>
+
+        <!-- Danh sách đánh giá -->
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (dynamic dg in ds)
+            {
+                var isGood = dg.SoSao >= 4;
+                var isBad = dg.SoSao <= 2;
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm @(isGood ? "border-success" : isBad ? "border-danger" : "border-warning") hover-lift">
+                        <!-- Header: Số sao + Tên SP + Mức độ -->
+                        <div class="card-header text-white text-center fw-bold @(isGood ? "bg-success" : isBad ? "bg-danger" : "bg-warning text-dark")">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>@dg.TenSanPham</span>
+                                <span class="fs-4">@dg.SoSao ★</span>
+                            </div>
+                            <div class="mt-2">@dg.MucDoHaiLong</div>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body">
+                            <p class="card-text fst-italic text-secondary">
+                                "@dg.NoiDungDanhGia"
+                            </p>
+                            <small class="text-muted d-block mt-3">
+                                <i class="bi bi-calendar-event"></i>
+                                @dg.NgayDanhGia.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        </div>
+
+                        <!-- Footer: Nút XÓA -->
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="text-center mt-5">
+        
+     
+        <a asp-action="XemLog" class="btn btn-info btn-lg px-5 ms-3">
+            Xem Log hoạt động
+        </a>
+    </div>
+</div>
+</div>
+
+<!-- Hiệu ứng hover đẹp -->
+<style>
+    .hover-lift:hover {
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+    }
+</style>

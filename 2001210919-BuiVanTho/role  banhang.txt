@@ -1,0 +1,104 @@
+		USE CuaHangDienThoai
+GO
+
+
+CREATE TRIGGER trg_BanHang_AuditDuyetDonHang
+ON DonHang
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO LichSuHoatDong (TenDangNhap, VaiTro, HanhDong, NoiDung)
+    SELECT 
+        SYSTEM_USER,
+        N'NVBanHang',
+        N'Duyệt đơn hàng',
+        CONCAT(
+            N'Đơn hàng ID ', d.MaDonHang,
+            N' của khách hàng ID ', d.MaKhachHang,
+            N' chuyển trạng thái từ "', d.TinhTrangDonHang,
+            N'" sang "', i.TinhTrangDonHang, N'".'
+        )
+    FROM deleted d
+    JOIN inserted i ON d.MaDonHang = i.MaDonHang
+    WHERE d.TinhTrangDonHang <> i.TinhTrangDonHang;
+END
+GO
+
+
+
+CREATE PROCEDURE sp_BanHang_ThemChiTietDonHang
+    @MaDonHang INT,
+    @MaSanPham INT,
+    @SoLuong INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF @SoLuong <= 0
+    BEGIN
+        RAISERROR(N'Số lượng phải > 0!', 16, 1);
+        RETURN;
+    END
+
+    DECLARE @DonGia DECIMAL(18,2);
+    SELECT @DonGia = GiaTien FROM SanPham WHERE MaSanPham = @MaSanPham;
+
+    IF @DonGia IS NULL
+    BEGIN
+        RAISERROR(N'Sản phẩm không tồn tại!', 16, 1);
+        RETURN;
+    END
+
+    INSERT INTO ChiTietDonHang (MaDonHang, MaSanPham, SoLuong, DonGia)
+    VALUES (@MaDonHang, @MaSanPham, @SoLuong, @DonGia);
+
+    INSERT INTO LichSuHoatDong (TenDangNhap, VaiTro, HanhDong, NoiDung)
+    VALUES (SYSTEM_USER, N'NVBanHang', N'Thêm chi tiết đơn hàng',
+            CONCAT(N'Đơn hàng ID ', @MaDonHang, 
+                   N' thêm sản phẩm ID ', @MaSanPham,
+                   N' số lượng ', @SoLuong));
+END
+GO
+
+
+
+CREATE PROCEDURE sp_BanHang_XemToanBoDonHang
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        dh.MaDonHang,
+        kh.HoTen AS TenKhachHang,
+        dh.NgayDatHang,
+        dh.TongTien,
+        dh.TinhTrangDonHang,
+        dh.TinhTrangThanhToan
+    FROM DonHang dh
+    JOIN KhachHang kh ON dh.MaKhachHang = kh.MaKhachHang
+    ORDER BY dh.NgayDatHang DESC;
+END
+GO
+
+
+
+CREATE FUNCTION fn_BanHang_DonChuaThanhToan (@MaKhachHang INT)
+RETURNS TABLE
+AS
+RETURN
+(
+    SELECT 
+        MaDonHang, NgayDatHang, TongTien, TinhTrangThanhToan
+    FROM DonHang
+    WHERE MaKhachHang = @MaKhachHang
+      AND TinhTrangThanhToan = N'Chưa thanh toán'
+);
+GO
+
+
+GRANT EXECUTE ON sp_BanHang_ThemChiTietDonHang TO role_NVBanHang
+GRANT EXECUTE ON sp_BanHang_XemToanBoDonHang   TO role_NVBanHang
+GRANT SELECT  ON fn_BanHang_DonChuaThanhToan   TO role_NVBanHang
+GO

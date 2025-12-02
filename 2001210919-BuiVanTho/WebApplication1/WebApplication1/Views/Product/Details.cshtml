@@ -1,0 +1,118 @@
+﻿@using WebApplication1.Models
+@model ProductDetailViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.Name;
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/chitietsanpham.css")" />
+}
+
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">@Html.ActionLink("Trang chủ", "Index", "Home", null, new { @class = "text-decoration-none" })</li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="text-center">
+                <img id="mainImage"
+                     src="@Url.Content(Model.ImageUrl ?? "~/Content/Images/default-product.jpg")"
+                     class="img-fluid product-image mb-3"
+                     style="max-height: 500px;" />
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="bg-white p-4 rounded-4 shadow-sm">
+                <h1 class="h2 mb-3">@Model.Name</h1>
+
+                @using (Html.BeginForm("AddToCart", "Product", FormMethod.Post, new { id = "addToCartForm" }))
+                {
+                    @Html.Hidden("productId", Model.ProductId)
+
+                    @Html.Hidden("color",
+                        Model.AvailableColors?.FirstOrDefault()?.ColorName ?? "",
+                        new { id = "inputColor" })
+
+                    @Html.Hidden("storage",
+                        Model.AvailableVariants?.FirstOrDefault()?.Storage ?? "",
+                        new { id = "inputStorage" })
+
+                    @Html.Hidden("quantity", 1, new { id = "inputQuantity" })
+
+                    <div class="d-grid gap-2 mb-4">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart me-2"></i>Thêm vào giỏ hàng
+                        </button>
+
+                        <button type="button" class="btn btn-outline-primary btn-lg" onclick="buyNow()">
+                            <i class="fas fa-bolt me-2"></i>Mua ngay
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="bg-white rounded-4 shadow-sm">
+                <div class="tab-content p-4">
+                    <div class="tab-pane fade show active" id="specs" role="tabpanel">
+                        <table class="table table-striped spec-table">
+                            <tbody>
+                                @foreach (var spec in Model.Specifications)
+                                {
+                                    <tr>
+                                        <th style="width: 30%;">@spec.Key</th>
+                                        <td>@spec.Value</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4">Sản phẩm liên quan</h3>
+            <div class="row">
+                @foreach (var relatedProduct in Model.RelatedProducts)
+                {
+                    <div class="col-md-3 mb-4">
+                        <a href="@Url.Action("Details", "Product", new { id = relatedProduct.ProductID })"
+                           class="card border-0 shadow-sm h-100">
+
+                            <img src="@Url.Content(relatedProduct.ImageUrl ?? "~/Content/Images/default-product.jpg")"
+                                 class="card-img-top"
+                                 alt="@relatedProduct.Name" />
+
+                            <div class="card-body text-center">
+                                <h6 class="card-title">@relatedProduct.Name</h6>
+                                <div class="text-danger fw-bold">@relatedProduct.BasePrice.ToString("N0") VNĐ</div>
+                                <span class="btn btn-outline-primary btn-sm mt-2">Xem chi tiết</span>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Content/js/chitietsanpham.js")"></script>
+    <script>
+        function buyNow() {
+            window.location.href = '@Url.Action("Index", "Cart")';
+        }
+    </script>
+}

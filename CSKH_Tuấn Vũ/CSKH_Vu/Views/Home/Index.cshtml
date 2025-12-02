@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ - Nhân viên CSKH";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <h1 class="display-3 fw-bold text-primary mb-4">
+            <i class="bi bi-emoji-smile"></i> Chào mừng NVCSSK!
+        </h1>
+        <p class="lead mb-5">Hệ thống quản lý & chăm sóc khách hàng chuyên nghiệp</p>
+
+        <div class="row g-4">
+            <!-- Nút 1: Danh sách khách hàng -->
+            <div class="col-md-3">
+                <div class="card h-100 card-hover border-0 bg-white shadow-sm">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-people-fill display-1 text-primary mb-3"></i>
+                        <h4 class="card-title">Khách hàng</h4>
+                        <p class="card-text">Xem danh sách & thông tin khách hàng</p>
+                        <a href="https://localhost:7245/CSSK/DanhSachKhachHang"
+                           class="btn btn-primary btn-lg btn-xl">
+                            <i class="bi bi-arrow-right"></i> Vào ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút 2: Đơn hàng -->
+            <div class="col-md-3">
+                <div class="card h-100 card-hover border-0 bg-white shadow-sm">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-cart-check-fill display-1 text-success mb-3"></i>
+                        <h4 class="card-title">Đơn hàng</h4>
+                        <p class="card-text">Xem chi tiết đơn hàng theo khách</p>
+                        <a href="https://localhost:7245/CSSK/DanhSachKhachHang"
+                           class="btn btn-success btn-lg btn-xl">
+                            <i class="bi bi-arrow-right"></i> Xem đơn
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút 3: Đánh giá (trang cũ) -->
+            <div class="col-md-3">
+                <div class="card h-100 card-hover border-0 bg-white shadow-sm">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-star-fill display-1 text-warning mb-3"></i>
+                        <h4 class="card-title">Đánh giá theo khách</h4>
+                        <p class="card-text">Xem đánh giá từng khách riêng lẻ</p>
+                        <a href="https://localhost:7245/CSSK/DanhSachKhachHang"
+                           class="btn btn-warning btn-lg btn-xl text-dark">
+                            <i class="bi bi-arrow-right"></i> Xử lý từng khách
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NÚT MỚI SIÊU MẠNH: QUẢN LÝ & XÓA TẤT CẢ ĐÁNH GIÁ -->
+            <div class="col-md-3">
+                <div class="card h-100 card-hover border-0 bg-white shadow-sm border-danger">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-trash-fill display-1 text-danger mb-3"></i>
+                        <h4 class="card-title text-danger fw-bold">XÓA ĐÁNH GIÁ</h4>
+                        <p class="card-text">Xem & xóa nhanh mọi đánh giá trong hệ thống</p>
+                        <a href="https://localhost:7245/CSSK/QuanLyDanhGia"
+                           class="btn btn-danger btn-lg btn-xl">
+                            <i class="bi bi-fire"></i> QUẢN LÝ & XÓA NGAY
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút 4: Log hoạt động -->
+            <div class="col-md-3">
+                <div class="card h-100 card-hover border-0 bg-white shadow-sm">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-journal-text display-1 text-info mb-3"></i>
+                        <h4 class="card-title">Log hoạt động</h4>
+                        <p class="card-text">Theo dõi mọi thao tác của bạn</p>
+                        <a href="https://localhost:7245/CSSK/XemLog"
+                           class="btn btn-info btn-lg btn-xl text-white">
+                            <i class="bi bi-arrow-right"></i> Xem Log
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <p class="text-muted fs-5">
+                <i class="bi bi-clock-history"></i> Đã đăng nhập với tài khoản: <strong>NVCSSK</strong>
+                – Hệ thống CSKH mạnh nhất 2025
+            </p>
+        </div>
+    </div>
+</div>

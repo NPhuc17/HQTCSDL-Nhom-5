@@ -1,0 +1,115 @@
+﻿@using WebApplication1.Models
+@model HomeViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Trang chủ";
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/SP_NoiBat.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/SP_KhuyenMai.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/BoPhanHoTro.css")" />
+}
+
+<div id="banner">
+    <div class="wrapper">
+        <img src="@Url.Content("~/Content/Images/banner01.jpg")">
+        <img src="@Url.Content("~/Content/Images/banner02.jpg")">
+        <img src="@Url.Content("~/Content/Images/banner03.jpg")">
+        <img src="@Url.Content("~/Content/Images/banner04.jpg")">
+    </div>
+</div>
+
+<div id="noi-bat" class="p-5 rounded">
+    <h2 class="text-center" style="color: #28dfff;">Sản phẩm nổi bật</h2>
+
+    <ul id="brand" class="nav nav-pills mb-3 justify-content-center" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active me-4" data-bs-toggle="pill" data-bs-target="#brand-card-oppo" type="button" role="tab" aria-selected="true">Oppo</a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="brand-card-oppo">
+            <div class="row row-cols-4">
+                @foreach (var product in Model.FeaturedProducts)
+                {
+                    <div class="col">
+                        <div class="card">
+                            <img class="card-img mx-auto p-2" src="@Url.Content(product.ImageUrl)" alt="@product.Name">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title">@product.Name</h5>
+                                <h4 class="card-text text-success mt-auto mb-2">
+                                    @product.BasePrice.ToString("N0") VNĐ
+                                </h4>
+                                @Html.ActionLink("Tìm hiểu thêm", "Details", "Product", new { id = product.ProductID }, new { @class = "btn btn-primary" })
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="khuyen-mai" class="p-5 rounded">
+    <h2 class="text-center" style="color: rgb(253, 255, 122);">Sản phẩm đang khuyến mãi</h2>
+    <div class="row row-cols-4">
+        @foreach (var product in Model.DiscountProducts)
+        {
+            <div class="col">
+                <div class="card">
+                    <img class="card-img mx-auto p-2" src="@Url.Content(product.ImageUrl)" alt="@product.Name">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title">@product.Name</h5>
+
+                        <h5 class="card-text mt-auto mb-0 text-decoration-line-through" style="color: gray;">
+                            @((product.BasePrice + 1000000).ToString("N0")) VNĐ
+                        </h5>
+
+                        <h4 class="card-text mt-1" style="color: rgb(255, 0, 170);">
+                            <i class='fas fa-fire-alt text-danger'></i> @product.BasePrice.ToString("N0") VNĐ
+                        </h4>
+
+                        @Html.ActionLink("Mua ngay!!!", "Details", "Product", new { id = product.ProductID }, new { @class = "btn btn-danger" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<div id="ho-tro" class="p-5 rounded">
+    <h1 class="text-center">
+        Bộ phận hỗ trợ
+    </h1>
+    <div id="chuc-nang">
+        <div class="row row-cols-4">
+            <div class="col">
+                <div class="card">
+                    <i class="fa-regular fa-user"></i>
+                    <h3 class="mx-auto">Chăm sóc khách hàng</h3>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <i class="fa-solid fa-shield"></i>
+                    <h3 class="mx-auto">Dịch vụ bảo hành</h3>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <i class="fa-solid fa-bars"></i>
+                    <h3 class="mx-auto">Hướng dẫn sử dụng</h3>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <i class="fa-solid fa-comments"></i>
+                    <h3 class="mx-auto">Câu hỏi thường gặp</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
